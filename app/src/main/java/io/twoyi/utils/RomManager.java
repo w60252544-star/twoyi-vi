@@ -263,7 +263,7 @@ public final class RomManager {
                     "-C", profileRootfsDir.getAbsolutePath()
             );
             pb.redirectErrorStream(true);
-            Process process = pb.start();
+            java.lang.Process process = pb.start();
             ByteArrayOutputStream errOut = new ByteArrayOutputStream();
             try (InputStream pin = process.getInputStream()) {
                 byte[] buf = new byte[4096];
