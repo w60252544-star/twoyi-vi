@@ -1,25 +1,17 @@
-# Copyright Disclaimer: AI-Generated Content
-# This file was created by GitHub Copilot, an AI coding assistant.
-# AI-generated content is not subject to copyright protection and is
-# provided without any warranty, express or implied, including warranties
-# of merchantability, fitness for a particular purpose, or non-infringement.
-# Use at your own risk.
-#
-# NOTE: Placeholder assets are included to allow CI builds.
-# For a functional APK, replace app/src/main/assets/rootfs.7z with:
-# https://github.com/cyanmint/twoyi/releases/download/original/rootfs.7z
----
-name: Build APK
+name: Build Twoyi VI Signed APK
 
-'on':
+on:
   push:
-    branches: [main, develop]
-  pull_request:
-    branches: [main, develop]
+    branches: [ main, master ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
+    name: Build Twoyi VI (libtwoyi.so + ARM64 Signed APK)
     runs-on: ubuntu-latest
 
     steps:
@@ -60,14 +52,62 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build with Gradle
-        run: ./gradlew assembleRelease
+      - name: Build with Gradle (compiles Rust libtwoyi.so + Android APK)
+        run: ./gradlew assembleRelease --no-daemon
         env:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
 
-      - name: Upload APK
+      - name: Sign Release APK with apksigner
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS_DIR=$(ls -1 "${SDK_ROOT}/build-tools" | sort -V | tail -n 1)
+          ZIPALIGN="${SDK_ROOT}/build-tools/${BUILD_TOOLS_DIR}/zipalign"
+          APKSIGNER="${SDK_ROOT}/build-tools/${BUILD_TOOLS_DIR}/apksigner"
+          echo "Using build-tools ${BUILD_TOOLS_DIR}"
+
+          UNSIGNED_APK=$(ls app/build/outputs/apk/release/*unsigned*.apk app/build/outputs/apk/release/*.apk 2>/dev/null | head -n 1)
+          echo "Unsigned APK: ${UNSIGNED_APK}"
+
+          keytool -genkeypair -noprompt \
+            -keystore twoyi-vi-release.jks \
+            -alias twoyi_vi \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass twoyivi123 -keypass twoyivi123 \
+            -dname "CN=Twoyi VI, OU=Android, O=PocketOS, L=HCM, ST=HCM, C=VN"
+
+          mkdir -p dist
+          "${ZIPALIGN}" -f -p 4 "${UNSIGNED_APK}" dist/twoyi-vi-aligned.apk
+          "${APKSIGNER}" sign \
+            --ks twoyi-vi-release.jks \
+            --ks-key-alias twoyi_vi \
+            --ks-pass pass:twoyivi123 \
+            --key-pass pass:twoyivi123 \
+            --out dist/twoyi-vi-3.5.5-arm64-signed.apk \
+            dist/twoyi-vi-aligned.apk
+          rm -f dist/twoyi-vi-aligned.apk twoyi-vi-release.jks
+
+          "${APKSIGNER}" verify --print-certs dist/twoyi-vi-3.5.5-arm64-signed.apk
+          ls -lh dist/twoyi-vi-3.5.5-arm64-signed.apk
+
+      - name: Upload Signed APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: twoyi-apk
-          path: app/build/outputs/apk/release/*.apk
+          name: twoyi-vi-3.5.5-arm64-signed-apk
+          path: dist/twoyi-vi-3.5.5-arm64-signed.apk
           retention-days: 30
+
+      - name: Publish GitHub Release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('vi-build-{0}', github.run_number) }}
+          name: Twoyi VI v3.5.5 (Build ${{ github.run_number }})
+          body: |
+            Bản **Twoyi VI v3.5.5** (fork từ `cyanmint/twoyi`, giữ nguyên nhân **`libtwoyi.so`** thật + Việt hóa 100% giao diện).
+
+            ### Cách dùng
+            1. Tải & cài `twoyi-vi-3.5.5-arm64-signed.apk` bên dưới (trên Android 14 chọn **Chi tiết khác → Vẫn cài đặt** vì `targetSdk=28` cho phép chạy `init` trong container).
+            2. Tải gói ROM Android 8.1 ARM64 (`rootfs.tar.gz` ~262 MB):
+               https://github.com/cyanmint/twoyi/releases/download/3.5.5/rootfs.tar.gz
+            3. Mở **Twoyi VI** → **Nâng cao → Chọn / Nhập ROM (RootFS)** → chọn `rootfs.tar.gz` → đợi giải nén xong → nhấn **Mở OS con**.
+          files: dist/twoyi-vi-3.5.5-arm64-signed.apk

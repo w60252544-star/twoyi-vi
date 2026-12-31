@@ -1,0 +1,143 @@
+<!--
+  ~ This Source Code Form is subject to the terms of the Mozilla Public
+  ~ License, v. 2.0. If a copy of the MPL was not distributed with this
+  ~ file, You can obtain one at https://mozilla.org/MPL/2.0/.
+  -->
+
+<resources>
+    <string name="app_name">Twoyi VI</string>
+    <string name="booting_tips">Đang khởi động Twoyi…</string>
+    <string name="extracting_tips">Đang khởi tạo hệ điều hành con…</string>
+    <string name="first_boot_tips">Lần khởi động đầu sẽ hơi lâu, vui lòng chờ…</string>
+    <string name="first_boot_tips2">Quá trình khởi tạo đang diễn ra bình thường, kiên nhẫn nhé :)</string>
+    <string name="first_boot_tips3">Sắp hoàn tất khởi tạo, vui lòng đợi thêm chút…</string>
+    <string name="boot_failed">Khởi động Twoyi bị quá thời gian!</string>
+    <string name="about_btn">Giới thiệu</string>
+    <string name="copy_right" translatable="false">Copyright © %1$d</string>
+    <string name="help_text">Hướng dẫn</string>
+    <string name="check_update">Kiểm tra cập nhật</string>
+    <string name="about_follow_gongzhonghao">Theo dõi tài khoản WeChat</string>
+    <string name="wechat_public_account_tips">Đã sao chép tên tài khoản vào bộ nhớ tạm.</string>
+    <string name="about_author">Tác giả gốc: weishu</string>
+    <string name="about_page_website">Trang chủ</string>
+    <string name="privacy">Quyền riêng tư</string>
+    <string name="about_feedback_qq_title">Nhóm QQ</string>
+    <string name="about_author_github" translatable="false">Github(tiann)</string>
+    <string name="about_author_zhihu">Zhihu(weishu)</string>
+    <string name="about_author_xda" translatable="false">XDA(weishu)</string>
+    <string name="about_author_coolapk">Coolapk(weishu)</string>
+    <string name="about_author_email">Gửi email</string>
+    <string name="about_author_contact">Liên hệ</string>
+    <string name="about_telegram_group">Nhóm Telegram</string>
+    <string name="i_know_it">Tôi đã hiểu</string>
+    <string name="progress_dialog_title">Vui lòng chờ</string>
+
+    <string name="donate_alipay">Alipay</string>
+    <string name="donate_others">Cách khác</string>
+    <string name="donate_choose_title">Chọn hình thức ủng hộ</string>
+    <string name="prompt_alipay_not_found">Chưa cài Alipay.</string>
+    <string name="donate_confirm">Ủng hộ</string>
+    <string name="donate_never_show">Không hiện lại</string>
+
+    <string name="app_guide_title">Lưu ý quan trọng</string>
+    <string name="about_feedback_title">Phản hồi Twoyi</string>
+    <string name="feedback_confirm">Nếu gặp sự cố, vui lòng đọc FAQ trước khi gửi phản hồi.</string>
+    <string name="feedback_ok">Gửi phản hồi</string>
+    <string name="read_faq_text">Đọc FAQ</string>
+    <string name="menu_not_show_system">Ẩn ứng dụng hệ thống</string>
+    <string name="menu_not_show_added">Ẩn ứng dụng đã thêm</string>
+    <string name="select_app_button">Nhập ứng dụng</string>
+    <string name="create_app_no_apps">Không có ứng dụng nào để thêm, vui lòng cấp quyền cho Twoyi.</string>
+    <string name="create_app_all_apps_added">Đã thêm tất cả ứng dụng :)</string>
+    <string name="select_app_app_not_found">Không tìm thấy gói ứng dụng đã chọn.</string>
+    <string name="select_app_tips">Chọn ứng dụng bạn muốn đưa vào OS con</string>
+    <string name="create_app_activity">Nhập ứng dụng</string>
+    <string name="check_file_invlid_apk">Không thể đọc file APK này!</string>
+    <string name="check_file_create_self_tip">Bạn không thể cài chính Twoyi vào bên trong Twoyi :)</string>
+    <string name="import_app_from_file">Cài ứng dụng từ file APK</string>
+    <string name="unsupported_for_32bit_app">Không hỗ trợ ứng dụng 32-bit :(</string>
+    <string name="please_install_one_by_one">Vui lòng cài từng ứng dụng một!</string>
+    <string name="install_success">Cài đặt thành công!</string>
+    <string name="install_failed">Cài đặt thất bại: %1$s</string>
+    <string name="title_settings">Cài đặt</string>
+    <string name="settings_key_about">Giới thiệu</string>
+    <string name="settings_key_import_app">Nhập ứng dụng (APK)</string>
+    <string name="settings_import_summary">Chuyển ứng dụng từ máy thật hoặc file APK vào OS con</string>
+    <string name="settings_key_donate">Ủng hộ</string>
+    <string name="settings_donate_summary">Ủng hộ dự án mã nguồn mở Twoyi :)</string>
+    <string name="install_failed_reason">Cài đặt thất bại: %1$s</string>
+    <string name="look_it">Xem ngay</string>
+    <string name="tips_for_android12">Bạn đang chạy Android 12+, hãy tắt tối ưu pin / hạn chế tiến trình nền cho Twoyi để boot ổn định.</string>
+    <string name="settings_key_sendlog">Gửi nhật ký lỗi (Log)</string>
+    <string name="settings_sendlog_summary">Chia sẻ file log để kiểm tra lỗi</string>
+    <string name="sdcard_of_twoyi">Bộ nhớ SD của Twoyi</string>
+    <string name="confirm_for_android12">Hãy chắc chắn bạn đã thiết lập đúng hướng dẫn, nếu không hệ điều hành con có thể không boot được!</string>
+    <string name="i_confirm_it">Tôi xác nhận</string>
+    <string name="menu_not_show_32bit">Ẩn ứng dụng 32-bit</string>
+    <string name="settings_category_basic">Cơ bản</string>
+    <string name="settings_category_advanced">Nâng cao</string>
+    <string name="settings_category_other">Khác</string>
+    <string name="settings_key_factory_reset">Khôi phục gốc (Xóa ROM)</string>
+    <string name="settings_factory_reset_summary">Xóa toàn bộ rootfs (cần nhập lại file ROM)</string>
+    <string name="settings_key_wipe_all_data">Xóa toàn bộ dữ liệu</string>
+    <string name="settings_wipe_all_data_summary">Toàn bộ dữ liệu trong Twoyi sẽ bị xóa</string>
+    <string name="factory_reset_confirm_message">Khôi phục gốc sẽ xóa hoàn toàn thư mục rootfs. Bạn sẽ cần nhập lại file ROM ở lần khởi động tới. Tiếp tục?</string>
+    <string name="settings_key_manage_files">Quản lý tệp</string>
+    <string name="settings_export_summary">Nhập / xuất tệp tin với OS con</string>
+    <string name="settings_key_shutdown">Tắt OS con</string>
+    <string name="settings_key_reboot">Khởi động lại OS con</string>
+    <string name="settings_key_launch_container">Mở OS con (Launch Container)</string>
+    <string name="settings_launch_container_summary">Khởi chạy hệ điều hành Android độc lập bên trong</string>
+    <string name="settings_key_verbose_logging">Ghi log chi tiết</string>
+    <string name="settings_verbose_logging_summary">Bật ghi nhật ký chi tiết (mặc định: BẬT)</string>
+    <string name="settings_key_display_width">Chiều rộng màn hình ảo</string>
+    <string name="settings_display_width_summary">Độ rộng pixel của màn hình OS con (mặc định: 1080)</string>
+    <string name="settings_key_display_height">Chiều cao màn hình ảo</string>
+    <string name="settings_display_height_summary">Độ cao pixel của màn hình OS con (mặc định: 1920)</string>
+    <string name="settings_key_display_dpi">DPI màn hình ảo</string>
+    <string name="settings_display_dpi_summary">Mật độ điểm ảnh DPI (mặc định: 160)</string>
+    <string name="settings_display_change_reboot">Thay đổi hiển thị sẽ áp dụng sau khi khởi động lại OS con</string>
+    <string name="settings_key_use_new_renderer">Dùng trình dựng mới (Rust)</string>
+    <string name="settings_use_new_renderer_summary">Trình dựng OpenGL mã nguồn mở thử nghiệm (cần khởi động lại)</string>
+    <string name="settings_key_debug_renderer">debug_renderer</string>
+    <string name="settings_debug_renderer_title">Gỡ lỗi Renderer</string>
+    <string name="settings_debug_renderer_summary">Ghi toàn bộ dữ liệu đồ họa ra log (cảnh báo: tốn dung lượng, mặc định TẮT)</string>
+    <string name="settings_key_select_rom">Chọn / Nhập ROM (RootFS)</string>
+    <string name="settings_select_rom_summary">Nhập file rootfs.tar.gz / .tar / .7z cho profile đang dùng</string>
+    <string name="settings_key_import_rootfs">Nhập RootFS</string>
+    <string name="settings_import_rootfs_summary">Nhập rootfs từ file .tar / .tar.gz / .7z</string>
+    <string name="settings_key_export_rootfs">Xuất RootFS (Sao lưu)</string>
+    <string name="settings_export_rootfs_summary">Sao lưu rootfs hiện tại ra file .tar</string>
+    <string name="settings_key_profile_manager">Quản lý Profile</string>
+    <string name="settings_profile_manager_summary">Tạo và chuyển đổi nhiều không gian Android độc lập</string>
+    <string name="profile_manager_title">Quản lý Profile</string>
+    <string name="profile_create">Tạo Profile mới</string>
+    <string name="profile_switch">Chuyển sang Profile này</string>
+    <string name="profile_rename">Đổi tên Profile</string>
+    <string name="profile_copy">Nhân bản Profile</string>
+    <string name="profile_export">Xuất Profile (Sao lưu)</string>
+    <string name="profile_import">Nhập Profile (Khôi phục)</string>
+    <string name="profile_delete">Xóa Profile</string>
+    <string name="profile_name_hint">Tên profile</string>
+    <string name="profile_active">Đang dùng</string>
+    <string name="profile_switch_confirm">Chuyển sang profile %1$s? (Cần khởi động lại)</string>
+    <string name="profile_rename_confirm">Đổi tên profile thành %1$s?</string>
+    <string name="profile_copy_hint">Tên profile mới</string>
+    <string name="profile_delete_confirm">Xóa profile %1$s?</string>
+    <string name="profile_export_success">Xuất profile thành công</string>
+    <string name="profile_export_failed">Xuất profile thất bại: %1$s</string>
+    <string name="profile_import_success">Nhập profile thành công</string>
+    <string name="profile_import_failed">Nhập profile thất bại: %1$s</string>
+    <string name="profile_from_scratch">Tạo mới trống</string>
+    <string name="profile_from_import">Nhập từ file sao lưu</string>
+    <string name="export_rootfs_success">Xuất rootfs thành công</string>
+    <string name="export_rootfs_failed">Xuất rootfs thất bại: %1$s</string>
+    <string name="import_rootfs_success">Nhập rootfs thành công. Vui lòng khởi động lại OS con.</string>
+    <string name="import_rootfs_failed">Nhập rootfs thất bại: %1$s</string>
+    <string name="no_rootfs_title">Chưa có ROM (RootFS)</string>
+    <string name="no_rootfs_message">Vui lòng nhập file rootfs để bắt đầu</string>
+    <string name="no_rootfs_guide">Chưa cài ROM nào. Vào Cài đặt → Nâng cao → Chọn / Nhập ROM và chọn file rootfs.tar.gz để khởi chạy.</string>
+    <string name="no_rootfs_select_rom">Chưa cài ROM nào. Vui lòng chọn file rootfs.tar.gz để nhập và khởi chạy hệ điều hành con.</string>
+    <string name="select_rom_file">Chọn file ROM</string>
+    <string name="go_to_settings">Mở Cài đặt</string>
+</resources>
