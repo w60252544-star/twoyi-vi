@@ -256,35 +256,39 @@ public class Render2Activity extends Activity implements View.OnTouchListener {
         boolean romExist = RomManager.romExist(this);
 
         if (!romExist) {
-            // ROM doesn't exist - show message to user and prompt to select ROM
-            runOnUiThread(() -> {
-                mLoadingView.stopAnimation();
-                mLoadingLayout.setVisibility(View.VISIBLE);
-                mLoadingText.setText(R.string.no_rootfs_message);
-                
-                // Show dialog to let user choose ROM file
-                UIHelper.getDialogBuilder(this)
-                    .setTitle(R.string.no_rootfs_title)
-                    .setMessage(R.string.no_rootfs_select_rom)
-                    .setPositiveButton(R.string.select_rom_file, (dialog, which) -> {
-                        // Prompt user to select ROM file
-                        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-                        intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false);
-                        intent.setType("*/*");
-                        intent.addCategory(Intent.CATEGORY_OPENABLE);
-                        try {
-                            startActivityForResult(intent, REQUEST_SELECT_ROM);
-                        } catch (Throwable ignored) {
-                            Toast.makeText(this, "Error selecting file", Toast.LENGTH_SHORT).show();
-                            finish();
+            if (RomManager.hasBundledRootfs(this)) {
+                mIsExtracting.set(true);
+                runOnUiThread(() -> {
+                    mLoadingLayout.setVisibility(View.VISIBLE);
+                    mLoadingView.startAnimation();
+                    mLoadingText.setVisibility(View.VISIBLE);
+                    mLoadingText.setText("Đang khởi tạo hệ điều hành Android 8.1 lần đầu…");
+                });
+
+                new Thread(() -> {
+                    boolean ok = RomManager.extractBundledRootfs(this, msg ->
+                        runOnUiThread(() -> {
+                            mLoadingText.setVisibility(View.VISIBLE);
+                            mLoadingText.setText(msg);
+                        })
+                    );
+                    mIsExtracting.set(false);
+                    runOnUiThread(() -> {
+                        if (ok) {
+                            Toast.makeText(this, "Đã cài xong Android 8.1! Đang khởi động…", Toast.LENGTH_SHORT).show();
+                            mLoadingText.setText("Đang khởi động Android 8.1…");
+                            bootSystem();
+                        } else {
+                            mLoadingView.stopAnimation();
+                            Toast.makeText(this, "Giải nén ROM tích hợp thất bại, vui lòng thử chọn file ROM thủ công.", Toast.LENGTH_LONG).show();
+                            showManualRomDialog();
                         }
-                    })
-                    .setNegativeButton(android.R.string.cancel, (dialog, which) -> {
-                        finish();
-                    })
-                    .setCancelable(false)
-                    .show();
-            });
+                    });
+                }, "extract-bundled-rootfs").start();
+                return;
+            }
+
+            showManualRomDialog();
             return;
         }
 
@@ -298,6 +302,33 @@ public class Render2Activity extends Activity implements View.OnTouchListener {
         RomManager.clearDalvikCacheIfNeeded(this);
         mRootView.addView(mSurfaceView, 0);
         showBootingProcedure();
+    }
+
+    private void showManualRomDialog() {
+        runOnUiThread(() -> {
+            mLoadingView.stopAnimation();
+            mLoadingLayout.setVisibility(View.VISIBLE);
+            mLoadingText.setText(R.string.no_rootfs_message);
+
+            UIHelper.getDialogBuilder(this)
+                .setTitle(R.string.no_rootfs_title)
+                .setMessage(R.string.no_rootfs_select_rom)
+                .setPositiveButton(R.string.select_rom_file, (dialog, which) -> {
+                    Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                    intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false);
+                    intent.setType("*/*");
+                    intent.addCategory(Intent.CATEGORY_OPENABLE);
+                    try {
+                        startActivityForResult(intent, REQUEST_SELECT_ROM);
+                    } catch (Throwable ignored) {
+                        Toast.makeText(this, "Error selecting file", Toast.LENGTH_SHORT).show();
+                        finish();
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, (dialog, which) -> finish())
+                .setCancelable(false)
+                .show();
+        });
     }
 
     private void showTipsForFirstBoot() {

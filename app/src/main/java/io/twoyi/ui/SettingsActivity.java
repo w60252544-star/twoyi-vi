@@ -72,6 +72,18 @@ public class SettingsActivity extends AppCompatActivity {
             actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.colorPrimary));
             actionBar.setTitle(R.string.title_settings);
         }
+
+        if (!RomManager.romExist(this) && RomManager.hasBundledRootfs(this)) {
+            UIHelper.getDialogBuilder(this)
+                    .setTitle("Sẵn sàng khởi tạo Android 8.1")
+                    .setMessage("Bản All-in-One này đã tích hợp sẵn ROM Android 8.1 bên trong APK. Bạn muốn giải nén và mở OS con ngay bây giờ không?")
+                    .setPositiveButton("Mở OS con ngay", (dialog, which) -> {
+                        dialog.dismiss();
+                        startActivity(new Intent(this, io.twoyi.Render2Activity.class));
+                    })
+                    .setNegativeButton("Ở lại Cài đặt", (dialog, which) -> dialog.dismiss())
+                    .show();
+        }
     }
 
     @Override

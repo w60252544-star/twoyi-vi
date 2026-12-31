@@ -204,9 +204,97 @@ public final class RomManager {
 
 
 
+    public static final String BUNDLED_ROOTFS_ASSET = "rootfs.tar.gz";
+
+    public static boolean hasBundledRootfs(Context context) {
+        try {
+            String[] list = context.getAssets().list("");
+            if (list != null) {
+                for (String name : list) {
+                    if (BUNDLED_ROOTFS_ASSET.equals(name)) {
+                        return true;
+                    }
+                }
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "hasBundledRootfs check failed", t);
+        }
+        return false;
+    }
+
+    public interface ExtractProgressCallback {
+        void onStatus(String message);
+    }
+
+    public static boolean extractBundledRootfs(Context context, ExtractProgressCallback callback) {
+        File tempFile = new File(context.getCacheDir(), "rootfs_bundled.tar.gz");
+        try {
+            String activeProfile = ProfileManager.getActiveProfile(context);
+            File profileRootfsDir = ProfileManager.getProfileRootfsDir(context, activeProfile);
+
+            if (callback != null) callback.onStatus("Đang chuẩn bị bộ nhớ OS con…");
+            if (profileRootfsDir.exists()) {
+                IOUtils.deleteDirectory(profileRootfsDir);
+            }
+            if (!profileRootfsDir.mkdirs() && !profileRootfsDir.isDirectory()) {
+                throw new IOException("Không tạo được thư mục " + profileRootfsDir.getAbsolutePath());
+            }
+
+            if (callback != null) callback.onStatus("Đang sao chép ROM Android 8.1 từ APK…");
+            try (InputStream in = context.getAssets().open(BUNDLED_ROOTFS_ASSET);
+                 FileOutputStream out = new FileOutputStream(tempFile)) {
+                byte[] buf = new byte[64 * 1024];
+                int n;
+                long total = 0L;
+                long nextLog = 32L * 1024L * 1024L;
+                while ((n = in.read(buf)) > 0) {
+                    out.write(buf, 0, n);
+                    total += n;
+                    if (callback != null && total >= nextLog) {
+                        callback.onStatus("Đang sao chép ROM: " + (total / (1024L * 1024L)) + " MB…");
+                        nextLog += 32L * 1024L * 1024L;
+                    }
+                }
+            }
+
+            if (callback != null) callback.onStatus("Đang giải nén hệ điều hành Android 8.1 (khoảng 20–40s)…");
+            ProcessBuilder pb = new ProcessBuilder(
+                    "tar", "-xzf", tempFile.getAbsolutePath(),
+                    "-C", profileRootfsDir.getAbsolutePath()
+            );
+            pb.redirectErrorStream(true);
+            Process process = pb.start();
+            ByteArrayOutputStream errOut = new ByteArrayOutputStream();
+            try (InputStream pin = process.getInputStream()) {
+                byte[] buf = new byte[4096];
+                int n;
+                while ((n = pin.read(buf)) > 0) {
+                    if (errOut.size() < 4096) {
+                        errOut.write(buf, 0, n);
+                    }
+                }
+            }
+            int exitCode = process.waitFor();
+            if (exitCode != 0) {
+                Log.e(TAG, "tar -xzf failed (" + exitCode + "): " + errOut.toString("UTF-8"));
+                return false;
+            }
+
+            if (callback != null) callback.onStatus("Đang cấu hình khởi động lần đầu…");
+            initRootfs(context);
+            ensureBootFiles(context);
+            return romExist(context);
+        } catch (Throwable t) {
+            Log.e(TAG, "extractBundledRootfs failed", t);
+            return false;
+        } finally {
+            //noinspection ResultOfMethodCallIgnored
+            tempFile.delete();
+        }
+    }
+
     public static void extractRootfs(Context context, boolean romExist, boolean needsUpgrade, boolean forceInstall, boolean use3rdRom) {
-        // This method is now deprecated - ROM extraction is handled through Import Rootfs UI
-        // Just ensure system/vendor partitions are cleaned up
+        // Legacy stub retained for compatibility
         removeSystemPartition(context);
         removeVendorPartition(context);
     }
